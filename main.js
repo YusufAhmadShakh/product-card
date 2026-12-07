@@ -1,47 +1,7 @@
-//Смена цвета первой карточки
-const productCard = document.querySelector('.products__cards');
-const buttonChangeCardsColor = document.querySelector('#button-change-cards-color');
-const blueColor = '#6d99f0';
-const greenColor = '#6bed96';
-const googleUrl = 'https://google.com';
-buttonChangeCardsColor.addEventListener('click', () => {
-  productCard.style.backgroundColor = greenColor;
-});
-
-//Смена цвета всех карточек
-const allProductCards= document.querySelectorAll('.products__cards');
-const buttonChangeAllCardsColor = document.querySelector('#button-change-all-cards-color');
-  buttonChangeAllCardsColor.addEventListener('click', () => {
-  allProductCards.forEach((card) => card.style.backgroundColor = blueColor)
-});
-
-//Кнопка, меняющая свой собственный цвет
-const buttonJust = document.querySelector('#button-just');
-  buttonJust.addEventListener('click', () => {
-  buttonJust.classList.toggle('button-green');
-});
-
-//Кнопка перехода на Google
-const buttonOpenGoogle = document.querySelector('#button-open-google');
-  buttonOpenGoogle.addEventListener('click', funcOpenGoogle);
-
-function funcOpenGoogle() {
-  const question = confirm('Перейти в Google?');
-  if (question === true) {
-    window.open(googleUrl)
-  } 
-  else { 
-    return;
-  }
-}
-
-// Вывод consoleLog
-const buttonOutputLog = document.querySelector('#button-output-console-log');
-buttonOutputLog.addEventListener('click', () => outputConsoleLog('ДЗ №6'));
-function outputConsoleLog(message) {
-  alert(message)
-  console.log(message);
-}
+import * as homework11 from './js/homework-11.js'
+import * as homework10 from './js/homework-10.js'
+import * as productcards from './js/product-cards.js'
+import * as comments from './js/comments.js'
 
 //Вывод контента в консоль
 const titleToLog = document.querySelector(".main-title")
@@ -49,3 +9,46 @@ titleToLog.addEventListener("mouseenter", () => {
   console.log(titleToLog.textContent);
 })
 
+/* Стандартный конструктор
+function User(name, age) {
+  this.name = name;
+  this.age = age;
+}
+
+User.prototype.sayHi = function() {
+  console.log(`Hi, i am ${this.name}`)
+}
+
+const userVlad = new User('Vlad', 20)
+const userVic = new User('Vic', 25)
+
+userVic.sayHi() */
+
+//Класс-конструктор 1
+class UserCo {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+  sayHi() {
+    console.log(`Привет, я ${this.name} из конструктора`)
+  }
+}
+
+const anna = new UserCo('Anna')
+anna.sayHi()
+
+//Класс-конструктор 2, наследуемый
+class UserCo2 extends UserCo {
+  constructor(name, age, skills) {
+    super(name, age)
+    this.skills = skills;
+  }
+  skillsIt() {
+    console.log(`${this.name}, ${this.age} года, владеет навыками IT`)
+  }
+}
+
+const odrey = new UserCo2('Odrey', 23)
+odrey.sayHi() //Одри тоже умеет здороваться
+odrey.skillsIt() //Одри умеет программировать

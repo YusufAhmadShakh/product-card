@@ -30,49 +30,6 @@
 
 
 
-<footer class="site-footer">
-  <div class="footer-content">
-    <!-- Левый блок -->
-    <div class="footer-block footer-left">
-      <h2 class="footer-title">Product cards</h2>
-      <p class="footer-subtitle">У нас лучшие товары для кожи</p>
-      <div class="social">
-              <ul class="social__list">
-                <li class="social__item">
-                  <a class="social__link" href="#">
-                    <img src="/img/telegram.svg" alt="Telegram" width="21" height="18"/>
-                  </a>
-                </li>
-                <li class="social__item">
-                  <a class="social__link" href="#">
-                    <img src="/img/vk.svg" alt="VK" width="24" height="14"/>
-                  </a>
-                </li>
-              </ul>
-            </div>
-    </div>
-
-    <!-- Центральный блок -->
-    <div class="footer-block footer-center">
-      <form class="email-form" id="subscribe-form" action="#" method="post">
-        <p class="subscribe-label">Подпишись на наши акции</p>
-        <input type="email" id="email-input" placeholder="Введите ваш email" required>
-        <button type="submit" class="subscribe-btn">Подписаться</button>
-      </form>
-    </div>
-
-    <!-- Правый блок -->
-    <div class="footer-block footer-right">
-      <h3 class="footer-links-title">Быстрые ссылки</h3>
-      <ul class="footer-links">
-        <li><a href="/">Главная</a></li>
-        <li><a href="/shop">Магазин</a></li>
-        <li><a href="/contacts">Контакты</a></li>
-      </ul>
-    </div>
-  </div>
-</footer>
-
 <div class="overlay" id="overlay"></div>
 <div class="modal"
   id="register-modal"
@@ -126,6 +83,7 @@
         required
         minlength="3"
         pattern="[A-Za-z0-9_]+"
+        title="Только латиница, цифры и подчёркивание"
         />
 
       <label class="modal__label" for="reg-password">Пароль</label>
@@ -154,10 +112,53 @@
 </div>
 
 
-  <script type="module" src="homework-10.js"></script>
-  <script type="module" src="homework-11.js"></script>
-  <script type="module" src="product-cards.js"></script>
-  <script type="module" src="comments.js"></script>
+
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <!-- Левый блок -->
+    <div class="footer-block footer-left">
+      <h2 class="footer-title">Product cards</h2>
+      <p class="footer-subtitle">У нас лучшие товары для кожи</p>
+      <div class="social">
+              <ul class="social__list">
+                <li class="social__item">
+                  <a class="social__link" href="https:/t.me">
+                    <img src="/img/telegram.svg" alt="Telegram" width="21" height="18"/>
+                  </a>
+                </li>
+                <li class="social__item">
+                  <a class="social__link" href="https:/vk.ru">
+                    <img src="/img/vk.svg" alt="VK" width="24" height="14"/>
+                  </a>
+                </li>
+              </ul>
+            </div>
+    </div>
+
+    <!-- Центральный блок -->
+    <div class="footer-block footer-center">
+      <form class="email-form" id="subscribe-form" action="#" method="post">
+        <p class="subscribe-label">Подпишись на наши акции</p>
+        <input type="email" id="email-input" placeholder="Введите ваш email" required>
+        <button type="submit" class="subscribe-btn">Подписаться</button>
+      </form>
+    </div>
+
+    <!-- Правый блок -->
+    <div class="footer-block footer-right">
+      <h3 class="footer-links-title">Быстрые ссылки</h3>
+      <ul class="footer-links">
+        <li><a href="/">Главная</a></li>
+        <li><a href="/shop">Магазин</a></li>
+        <li><a href="/contacts">Контакты</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+  <script type="module" src="main.js"></script>
+
 
 </body>
 </html> 
