@@ -1,9 +1,9 @@
 import { arrProducts } from "./product-cards.js";
 
-const productsTemplate = document.getElementById("products-template");
-const productsList = document.getElementById("products-list"); 
+export const productsTemplate = document.getElementById("products-template");
+export const productsList = document.getElementById("products-list"); 
 
-const createProductCard = (product) => `
+export const createProductCard = (product) => `
   <div class="product">
     <img src="${product.img}" alt="${product.name}" />
     <h3 class="products__skin-type">${product.skinType}</h3>
@@ -25,7 +25,7 @@ const createProductCard = (product) => `
 console.log(productsList);
 
 // p.4
-const arrProductsReduced = arrProducts.reduce((acc, card) => {
+export const arrProductsReduced = arrProducts.reduce((acc, card) => {
   acc[card.name] = card.description;
   return acc;
 }, {}); // лучше пустой объект, а не массив, т.к. ты делаешь acc[card.name]
@@ -34,7 +34,7 @@ console.log(arrProductsReduced);
 
 // p.5
 // f1
-const getCardsCount = () => {
+export const getCardsCount = () => {
   const questionCards = prompt("Выберите, сколько карточек вывести на экран (от 1 до 5)");
   const count = Number(questionCards);
 
@@ -46,10 +46,10 @@ const getCardsCount = () => {
   return count;
 };
 
-const count = getCardsCount();
+export const count = getCardsCount();
 
 // Функция рендеринга карточек
-const renderCards = (arrProducts, count) => {
+export const renderCards = (arrProducts, count) => {
   if (count === null || !productsList) return;
 
   // Берём только нужное количество карточек
